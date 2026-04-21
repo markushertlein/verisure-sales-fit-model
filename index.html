@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verisure — Sales Fit Model for D2D Hiring</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f8f9fa;
+      color: #1a1a2e;
+      line-height: 1.5;
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 48px 40px 80px;
+      background: #ffffff;
+      min-height: 100vh;
+    }
+
+    /* Typography */
+    h1 { font-size: 26px; font-weight: 700; color: #111827; letter-spacing: -0.4px; }
+    h2 { font-size: 18px; font-weight: 600; color: #111827; letter-spacing: -0.2px; }
+    h3 { font-size: 13px; font-weight: 600; color: #374151; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .subtitle {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: #6b7280; margin-top: 6px;
+    }
+    .subtitle span.sep { color: #d1d5db; }
+
+    .section-label {
+      font-size: 11px; font-weight: 600; color: #9ca3af;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .section { margin-top: 36px; }
+    hr { border: none; border-top: 1px solid #e5e7eb; margin: 36px 0; }
+
+    p { font-size: 14px; color: #374151; line-height: 1.6; }
+    p + p { margin-top: 10px; }
+    strong { color: #111827; font-weight: 600; }
+    em { color: #111827; font-style: italic; }
+
+    /* Stat grid */
+    .stat-grid { display: grid; gap: 16px; }
+    .stat-grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .stat-grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .stat-card {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+    .stat-value {
+      font-size: 22px; font-weight: 700;
+      color: #111827; letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+    .stat-label { font-size: 12px; color: #6b7280; line-height: 1.4; }
+    .stat-card.warning .stat-value { color: #b45309; }
+    .stat-card.warning { background: #fffbeb; border-color: #fde68a; }
+    .stat-card.danger .stat-value { color: #991b1b; }
+    .stat-card.danger { background: #fff1f2; border-color: #fecaca; }
+
+    /* Callout */
+    .callout {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 18px 20px;
+      font-size: 13.5px;
+      color: #0c4a6e;
+      line-height: 1.65;
+      margin-top: 20px;
+    }
+    .callout .callout-title {
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #0369a1;
+      margin-bottom: 6px;
+    }
+
+    /* Hypothesis cards */
+    .hyp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 14px; }
+    .hyp-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+    .hyp-card .hyp-tag {
+      font-size: 10px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      color: #6b7280; margin-bottom: 8px;
+    }
+    .hyp-card .hyp-title { font-size: 14px; font-weight: 600; color: #111827; margin-bottom: 6px; }
+    .hyp-card p { font-size: 13px; color: #4b5563; }
+
+    /* Pillars */
+    .pillar {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 20px 22px;
+      margin-top: 14px;
+      background: #ffffff;
+    }
+    .pillar-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+    .pillar-title { font-size: 15px; font-weight: 600; color: #111827; }
+    .pillar-title .pillar-num { color: #6366f1; margin-right: 6px; }
+    .pillar-weight {
+      font-size: 11px; font-weight: 600;
+      background: #eef2ff; color: #4338ca;
+      border: 1px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 3px 10px;
+      text-transform: uppercase; letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .pillar-weight.soft { background: #f3f4f6; color: #6b7280; border-color: #e5e7eb; }
+
+    .pillar-lede { font-size: 13.5px; color: #111827; font-weight: 500; margin-bottom: 6px; }
+    .pillar-why { font-size: 13px; color: #6b7280; line-height: 1.55; }
+    .signals-label {
+      font-size: 10px; font-weight: 600; color: #9ca3af;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      margin-top: 14px; margin-bottom: 6px;
+    }
+    .signals-list { font-size: 13px; color: #374151; line-height: 1.7; padding-left: 0; list-style: none; }
+    .signals-list li { position: relative; padding-left: 16px; }
+    .signals-list li::before {
+      content: ""; position: absolute; left: 0; top: 10px;
+      width: 5px; height: 5px; border-radius: 50%;
+      background: #9ca3af;
+    }
+    .signals-list li strong { color: #111827; font-weight: 600; }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-top: 14px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    thead th {
+      background: #f3f4f6;
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #f3f4f6;
+      vertical-align: top;
+      color: #111827;
+      line-height: 1.5;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) td { background: #fafafa; }
+    td.num { color: #9ca3af; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    td.signal-name strong { font-weight: 600; }
+    td.signal-name.primary strong { color: #0c4a6e; }
+
+    /* Matrix pills */
+    .pill {
+      display: inline-block;
+      font-size: 10.5px; font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 10px;
+      letter-spacing: 0.02em;
+    }
+    .pill-strong { background: #dbeafe; color: #1e40af; }
+    .pill-medium { background: #eef2ff; color: #4338ca; }
+    .pill-knockout { background: #dcfce7; color: #166534; }
+    .pill-dim { color: #d1d5db; font-weight: 500; }
+
+    td.center { text-align: center; }
+
+    /* Loop steps */
+    .loop-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+    .loop-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 16px;
+      background: #ffffff;
+    }
+    .loop-step {
+      font-size: 10px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: #6366f1; margin-bottom: 6px;
+    }
+    .loop-title { font-size: 13px; font-weight: 600; color: #111827; margin-bottom: 6px; }
+    .loop-card p { font-size: 12.5px; color: #4b5563; }
+
+    /* Prototype cards */
+    .proto-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+    .proto-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: #ffffff;
+    }
+    .proto-card .tag {
+      display: inline-block;
+      font-size: 9.5px; font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 10px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .tag-must { background: #dcfce7; color: #166534; }
+    .tag-diff { background: #fef3c7; color: #92400e; }
+    .tag-should { background: #eef2ff; color: #4338ca; }
+    .tag-could { background: #f3f4f6; color: #6b7280; }
+    .proto-card .proto-title { font-size: 13px; font-weight: 600; color: #111827; margin-bottom: 6px; }
+    .proto-card p { font-size: 12.5px; color: #4b5563; }
+
+    /* Compliance callout */
+    .callout.warn { background: #fffbeb; border-color: #fde68a; color: #78350f; }
+    .callout.warn .callout-title { color: #b45309; }
+
+    /* Brand strip */
+    .brand-strip {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .brand-badge {
+      font-size: 11px; font-weight: 600;
+      color: #6366f1;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 4px;
+      padding: 3px 10px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .date-badge { font-size: 11px; color: #9ca3af; }
+
+    /* Footer */
+    .footer {
+      margin-top: 40px;
+      font-size: 11px;
+      color: #9ca3af;
+      line-height: 1.6;
+      border-top: 1px solid #f3f4f6;
+      padding-top: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .page { padding: 24px 18px 60px; }
+      .stat-grid-4, .stat-grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .hyp-grid, .proto-grid { grid-template-columns: 1fr; }
+      .loop-grid { grid-template-columns: repeat(2, 1fr); }
+      .pillar-head { flex-direction: column; align-items: flex-start; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Brand strip -->
+  <div class="brand-strip">
+    <span class="brand-badge">Phenom · Verisure Bootcamp</span>
+    <span class="date-badge">April 2026 · v0.2</span>
+  </div>
+
+  <!-- Header -->
+  <h1>Verisure — Sales Fit Model for D2D Hiring</h1>
+  <div class="subtitle">
+    <span>From "two arms, two legs" to signal-driven hiring</span>
+    <span class="sep">·</span>
+    <span>Door-to-door Sales Executive</span>
+    <span class="sep">·</span>
+    <span>Source: 21 bootcamp meetings + public research</span>
+  </div>
+
+  <!-- Problem stats -->
+  <div class="section">
+    <div class="section-label">The scale of the problem</div>
+    <div class="stat-grid stat-grid-4">
+      <div class="stat-card danger">
+        <div class="stat-value">70%</div>
+        <div class="stat-label">Turnover in first 3 months</div>
+      </div>
+      <div class="stat-card warning">
+        <div class="stat-value">$32M</div>
+        <div class="stat-label">Annual attrition cost</div>
+      </div>
+      <div class="stat-card warning">
+        <div class="stat-value">1.5%</div>
+        <div class="stat-label">Applicants effectively retained</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">128k → 10k</div>
+        <div class="stat-label">Applicants → hires / year</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">Reframe the problem</div>
+      The skill bar is low, but the <strong>fit bar is high</strong>. D2D alarm sales is
+      high-rejection, commission-driven, weather-exposed, and requires a personal car for
+      the first 3 months. The people who succeed and stay are not the ones with the best
+      CV — they're the ones with the right <strong>behavioural profile, a real understanding
+      of the role, and the right motivation for it</strong>. Verisure themselves flagged that
+      candidates often don't read the JD and show up with no idea what they're signing up
+      for. Catching that at the door — before we spend interview time on them — is where
+      the biggest early win is.
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- Core hypothesis -->
+  <div class="section">
+    <h2>Core hypothesis</h2>
+    <p style="margin-top:8px">
+      Three signal classes, calibrated against a retention outcome, will outperform any
+      static rubric.
+    </p>
+    <div class="hyp-grid">
+      <div class="hyp-card">
+        <div class="hyp-tag">Predicts retention</div>
+        <div class="hyp-title">1 · Behavioural traits</div>
+        <p>Grit, rejection tolerance, commercial drive, autonomy. Research consistently shows grit predicts tenure in high-churn sales roles.</p>
+      </div>
+      <div class="hyp-card">
+        <div class="hyp-tag">Reduces early quits</div>
+        <div class="hyp-title">2 · Role clarity &amp; motivation</div>
+        <p>Does the candidate understand the job, and do they want <em>this one</em>? Self-selection beats screening — but only if we test understanding, not just confirm facts.</p>
+      </div>
+      <div class="hyp-card">
+        <div class="hyp-tag">Closes the loop</div>
+        <div class="hyp-title">3 · Outcome calibration</div>
+        <p>Feed 3-month retention and 6-month sales performance back into the screening model. This is the feedback loop Orbio claims — and we need it.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- Pillars -->
+  <div class="section">
+    <h2>The Sales Fit Model — 5 pillars</h2>
+    <p style="margin-top:8px">
+      Each pillar is defined, justified, and anchored to specific signals at specific
+      touchpoints. Weights are a starting hypothesis; real weights come from the outcome
+      calibration loop.
+    </p>
+
+    <div class="pillar">
+      <div class="pillar-head">
+        <div class="pillar-title"><span class="pillar-num">01 ·</span>Grit &amp; Persistence</div>
+        <div class="pillar-weight">Weight 30%</div>
+      </div>
+      <div class="pillar-lede">The single strongest retention predictor.</div>
+      <div class="pillar-why">"Passion and perseverance for long-term goals" — Duckworth. Predicts tenure in military, sales, and commission-heavy roles.</div>
+      <div class="signals-label">Signals to collect</div>
+      <ul class="signals-list">
+        <li><strong>Longest job held</strong> — &gt; 6 months is a positive marker</li>
+        <li><strong>Consistency of prior roles</strong> — pattern of short stints is negative</li>
+        <li><strong>Open-ended response</strong> to "tell me about something hard you finished"</li>
+        <li><strong>Funnel completion rate</strong> — did they follow through on our own process?</li>
+      </ul>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-head">
+        <div class="pillar-title"><span class="pillar-num">02 ·</span>Rejection Resilience</div>
+        <div class="pillar-weight">Weight 25%</div>
+      </div>
+      <div class="pillar-lede">D2D = hearing "no" 40–80 times a day. Most Day-2 quits come from here.</div>
+      <div class="pillar-why">Maps to optimistic explanatory style and emotional regulation.</div>
+      <div class="signals-label">Signals to collect</div>
+      <ul class="signals-list">
+        <li><strong>Prior exposure to rejection-heavy work</strong> — retail cold, fundraising, cold calling</li>
+        <li><strong>Response pattern</strong> to "how do you recover after a bad day"</li>
+        <li><strong>Tone and vocabulary</strong> in the voice screen (blame vs. agency)</li>
+        <li><strong>Day-in-field observation</strong> — body language after first 3 "no"s</li>
+      </ul>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-head">
+        <div class="pillar-title"><span class="pillar-num">03 ·</span>Commercial Drive</div>
+        <div class="pillar-weight">Weight 15%</div>
+      </div>
+      <div class="pillar-lede">Commission comfort, target orientation, competitive streak.</div>
+      <div class="pillar-why">Base salary in UK is £30–40k but OTE is £60k+. A latent trait for most candidates — it becomes visible post-hire once the role rewards it. Worth signalling up front, but we shouldn't over-weight it relative to traits that predict whether they'll still be here to demonstrate it.</div>
+      <div class="signals-label">Signals to collect</div>
+      <ul class="signals-list">
+        <li><strong>Salary expectation vs OTE</strong> ratio (ambition marker)</li>
+        <li><strong>Response to "how do you feel about commission"</strong></li>
+        <li><strong>Prior commission / target-based roles</strong></li>
+        <li><strong>Self-reported drivers</strong> (money, recognition, competition vs. stability)</li>
+      </ul>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-head">
+        <div class="pillar-title"><span class="pillar-num">04 ·</span>Role Clarity &amp; Motivation</div>
+        <div class="pillar-weight">Weight 20%</div>
+      </div>
+      <div class="pillar-lede">The cheapest and earliest retention signal we have — strengthened based on Verisure's own diagnosis: "candidates don't read the JD."</div>
+      <div class="pillar-why">Self-selection beats screening, but only if we test understanding instead of just confirming facts. A candidate who can describe the role in their own words, explain why <em>this one</em>, and point to relevant prior experience is materially different from one who can't. This is what we catch at the door.</div>
+      <div class="signals-label">Signals to collect</div>
+      <ul class="signals-list">
+        <li><strong>JD comprehension</strong> — open-ended "describe the role as you understand it" (scored on accuracy + specificity)</li>
+        <li><strong>Motivation quality</strong> — "why this role, why Verisure" scored vague vs. specific</li>
+        <li><strong>Similar-role experience</strong> — D2D, field sales, outdoor commission, fundraising, canvassing</li>
+        <li><strong>Hard-fact acknowledgement</strong> — personal car (3 months), weekend shifts, outdoor weather, commission structure, each confirmed</li>
+        <li><strong>Self-withdrawal after preview</strong> — positive signal (honesty); rising rate indicates screening is working</li>
+      </ul>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-head">
+        <div class="pillar-title"><span class="pillar-num">05 ·</span>Operational Fit</div>
+        <div class="pillar-weight soft">Weight 10%</div>
+      </div>
+      <div class="pillar-lede">The hard filters. Retained as compliance floor, not scoring.</div>
+      <div class="pillar-why">Today these are knockouts — but some should be nuanced (e.g. car availability when the candidate has company-car experience elsewhere).</div>
+      <div class="signals-label">Signals to collect</div>
+      <ul class="signals-list">
+        <li><strong>Valid driver's license</strong> — hard knockout</li>
+        <li><strong>Car availability</strong> — personal OR prior company-car experience (soft, branching)</li>
+        <li><strong>Weekend / evening availability</strong></li>
+        <li><strong>Territory / language match</strong></li>
+        <li><strong>Work authorisation</strong></li>
+      </ul>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-head">
+        <div class="pillar-title"><span class="pillar-num">+ ·</span>Learning Agility <span style="font-size:11px;font-weight:500;color:#9ca3af;margin-left:8px">accelerator · post-hire</span></div>
+        <div class="pillar-weight soft">Not a gate</div>
+      </div>
+      <div class="pillar-lede">Predicts the move from "survives 3 months" to "top performer at 12 months".</div>
+      <div class="pillar-why">Useful for Mor's prototype pillar #3 ("candidate insights / performance prediction") rather than the pre-hire decision.</div>
+      <div class="signals-label">Signals to collect</div>
+      <ul class="signals-list">
+        <li><strong>Sales Academy progress</strong> — first week</li>
+        <li><strong>Performance curve</strong> vs. tenure cohort (weeks 2–8)</li>
+        <li><strong>Manager feedback</strong> from first field days</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- Matrix -->
+  <div class="section">
+    <h2>Signal × Touchpoint Matrix</h2>
+    <p style="margin-top:8px">
+      Which competency is best assessed at which stage of the existing Verisure journey.
+      Strong signals where the touchpoint is natural; we don't try to force every pillar
+      into every stage.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%">Competency</th>
+          <th class="center">Application</th>
+          <th class="center">Voice agent</th>
+          <th class="center">Info meeting</th>
+          <th class="center">Interview</th>
+          <th class="center">Day-in-field</th>
+          <th class="center">Week 1–4</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Grit &amp; Persistence</strong></td>
+          <td class="center"><span class="pill pill-strong">Strong</span></td>
+          <td class="center"><span class="pill pill-medium">Medium</span></td>
+          <td class="center"><span class="pill-dim">—</span></td>
+          <td class="center"><span class="pill pill-strong">Strong</span></td>
+          <td class="center"><span class="pill pill-medium">Medium</span></td>
+          <td class="center"><span class="pill pill-strong">Strong</span></td>
+        </tr>
+        <tr>
+          <td><strong>Rejection Resilience</strong></td>
+          <td class="center"><span class="pill-dim">—</span></td>
+          <td class="center"><span class="pill pill-medium">Medium</span></td>
+          <td class="center"><span class="pill pill-medium">Medium</span></td>
+          <td class="center"><span class="pill pill-strong">Strong</span></td>
+          <td class="center"><span class="pill pill-strong">Strong</span></td>
+          <td class="center"><span class="pill pill-medium">Medium</span></td>
+        </tr>
+        <tr>
+          <td><strong>Commercial Drive</strong></td>
+          <td class="center"><span class="pill pill-medium">Medium</span></td>
+          <td class="center"><span class="pill pill-strong">Strong</span></td>
+          <td class="center"><span class="pill pill-medium">Medium</span></td>
+          <td class="center"><span class="pill pill-strong">Strong</span></td>
+          <td class="center"><span class="pill pill-medium">Medium</span></td>
+          <td class="center"><span class="pill pill-strong">Strong</span></td>
+        </tr>
+        <tr>
+          <td><strong>Role Clarity &amp; Motivation</strong></td>
+          <td class="center"><span class="pill pill-strong">Strong</span></td>
+          <td class="center"><span class="pill pill-strong">Strong</span></td>
+          <td class="center"><span class="pill pill-strong">Strong</span></td>
+          <td class="center"><span class="pill pill-medium">Medium</span></td>
+          <td class="center"><span class="pill pill-strong">Strong</span></td>
+          <td class="center"><span class="pill-dim">—</span></td>
+        </tr>
+        <tr>
+          <td><strong>Operational Fit</strong></td>
+          <td class="center"><span class="pill pill-knockout">Knockout</span></td>
+          <td class="center"><span class="pill pill-medium">Medium</span></td>
+          <td class="center"><span class="pill-dim">—</span></td>
+          <td class="center"><span class="pill-dim">—</span></td>
+          <td class="center"><span class="pill-dim">—</span></td>
+          <td class="center"><span class="pill-dim">—</span></td>
+        </tr>
+        <tr>
+          <td><strong>Learning Agility</strong></td>
+          <td class="center"><span class="pill-dim">—</span></td>
+          <td class="center"><span class="pill-dim">—</span></td>
+          <td class="center"><span class="pill-dim">—</span></td>
+          <td class="center"><span class="pill pill-medium">Medium</span></td>
+          <td class="center"><span class="pill pill-medium">Medium</span></td>
+          <td class="center"><span class="pill pill-strong">Strong</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr />
+
+  <!-- 15 signals -->
+  <div class="section">
+    <h2>15 concrete signals to instrument</h2>
+    <p style="margin-top:8px">
+      Starting set for the "Signals" tab in the prototype. Each is cheap to collect,
+      durable across markets, and can be validated against 3-month retention.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:4%">#</th>
+          <th style="width:22%">Signal</th>
+          <th style="width:15%">Touchpoint</th>
+          <th style="width:14%">Competency</th>
+          <th style="width:16%">Measure</th>
+          <th style="width:29%">Why it matters</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">01</td><td class="signal-name"><strong>Longest prior tenure</strong></td><td>Application</td><td>Grit</td><td>Months in longest role</td><td>Cheapest retention proxy we have.</td></tr>
+        <tr><td class="num">02</td><td class="signal-name"><strong>Job-history volatility</strong></td><td>Application</td><td>Grit</td><td># jobs / year worked</td><td>Short-stint pattern strongly predicts early quit.</td></tr>
+        <tr><td class="num">03</td><td class="signal-name"><strong>Rejection-heavy role history</strong></td><td>Application + Voice</td><td>Resilience</td><td>Boolean + years</td><td>Retail cold / fundraising / cold calling exposure.</td></tr>
+        <tr><td class="num">04</td><td class="signal-name"><strong>Salary expectation vs OTE</strong></td><td>Voice agent</td><td>Commercial drive</td><td>Ratio</td><td>Low-ambition candidates plateau at base and churn.</td></tr>
+        <tr><td class="num">05</td><td class="signal-name"><strong>Commission attitude</strong></td><td>Voice agent</td><td>Commercial drive</td><td>Open-ended · scored</td><td>Distinguishes "I prefer stability" from "bring it on".</td></tr>
+        <tr><td class="num">06</td><td class="signal-name"><strong>Explanatory style</strong></td><td>Voice agent</td><td>Resilience</td><td>LLM classifier on transcript</td><td>Agency vs. blame in bad-day story.</td></tr>
+        <tr><td class="num">07</td><td class="signal-name primary"><strong>JD comprehension</strong></td><td>Voice agent</td><td>Role clarity</td><td>Open-ended · LLM-scored</td><td>"Describe the role as you understand it." Vague = high risk; specific + accurate = keep.</td></tr>
+        <tr><td class="num">08</td><td class="signal-name primary"><strong>Motivation quality</strong></td><td>Application + Voice</td><td>Motivation</td><td>Open-ended · scored</td><td>"Why this role, why Verisure" — generic answers strongly predict early exit.</td></tr>
+        <tr><td class="num">09</td><td class="signal-name primary"><strong>Similar-role experience</strong></td><td>Application + Voice</td><td>Motivation / Resilience</td><td>Boolean + duration</td><td>D2D, canvassing, field sales, outdoor commission — actual exposure to the mode of work.</td></tr>
+        <tr><td class="num">10</td><td class="signal-name primary"><strong>Hard-fact acknowledgement</strong></td><td>Voice + Info meeting</td><td>Role clarity</td><td>Explicit confirmations</td><td>Car, weekends, weather, commission — each explicitly confirmed, not assumed.</td></tr>
+        <tr><td class="num">11</td><td class="signal-name"><strong>Funnel completion latency</strong></td><td>Cross-journey</td><td>Grit / Drive</td><td>Hours between steps</td><td>Fast responders hire + retain at markedly higher rates.</td></tr>
+        <tr><td class="num">12</td><td class="signal-name"><strong>Info-meeting attendance</strong></td><td>Info meeting</td><td>Grit / Role clarity</td><td>Show / no-show</td><td>Strongest early disqualification signal.</td></tr>
+        <tr><td class="num">13</td><td class="signal-name"><strong>Field-day observation</strong></td><td>Day-in-field</td><td>Resilience / Role clarity</td><td>Structured manager rubric</td><td>Behaviour after first 3 rejections is the gold-standard signal.</td></tr>
+        <tr><td class="num">14</td><td class="signal-name"><strong>Week-1 Academy progress</strong></td><td>Post-hire</td><td>Learning agility</td><td>Module completion + score</td><td>Feeds performance-prediction pillar (Mor's #3).</td></tr>
+        <tr><td class="num">15</td><td class="signal-name"><strong>First 30-day activity</strong></td><td>Post-hire</td><td>Calibration</td><td>Doors knocked / appts booked</td><td>The outcome all other signals get calibrated against.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr />
+
+  <!-- Feedback loop -->
+  <div class="section">
+    <h2>The retention feedback loop</h2>
+    <p style="margin-top:8px">
+      The part Orbio is claiming and we are not. Without it, we have a static rubric.
+      With it, we have a learning system.
+    </p>
+    <div class="loop-grid">
+      <div class="loop-card">
+        <div class="loop-step">Step 01</div>
+        <div class="loop-title">Collect</div>
+        <p>Every signal above is stored per candidate, with the stage it was captured at.</p>
+      </div>
+      <div class="loop-card">
+        <div class="loop-step">Step 02</div>
+        <div class="loop-title">Outcome-tag</div>
+        <p>Join to HRIS: hired? Retained &gt; 3 months? Top-quartile sales at 6 months? Reason for exit?</p>
+      </div>
+      <div class="loop-card">
+        <div class="loop-step">Step 03</div>
+        <div class="loop-title">Re-weight</div>
+        <p>Per-country model learns which signals actually predict retention + performance, and drops the rest.</p>
+      </div>
+      <div class="loop-card">
+        <div class="loop-step">Step 04</div>
+        <div class="loop-title">Inform</div>
+        <p>Voice agent &amp; recruiter UI surface the highest-lift signals first. Human review flag stays on anything not yet validated.</p>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <div class="callout-title">Compliance note</div>
+      All behavioural signals must go through Nadir's AI-officer review (45 min), rubrics
+      must avoid vague language like "good quality response" before approval, and
+      blacklist-style disqualification stays off the table. Human-in-the-loop on every
+      non-operational flag, as agreed in March.
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- Prototype scope -->
+  <div class="section">
+    <h2>What to put in the prototype this week</h2>
+    <p style="margin-top:8px">
+      Scoped for Mor &amp; Emma's clickable prototype and the Thu/Fri workshop.
+      Everything here is directly demo-able with mocked data.
+    </p>
+    <div class="proto-grid">
+      <div class="proto-card">
+        <span class="tag tag-must">Must-have</span>
+        <div class="proto-title">Candidate card · top 5 signals</div>
+        <p>Longest tenure, JD comprehension score, motivation quality, similar-role experience, realism confirmed. Each with a one-line "why it matters".</p>
+      </div>
+      <div class="proto-card">
+        <span class="tag tag-must">Must-have</span>
+        <div class="proto-title">Signals tab · transparency</div>
+        <p>Expandable per-candidate view showing each signal, source touchpoint, and current weight. Makes the "why" explicit — directly counters Tansy's opacity concern.</p>
+      </div>
+      <div class="proto-card">
+        <span class="tag tag-diff">Differentiator</span>
+        <div class="proto-title">Cohort calibration view</div>
+        <p>Mock view: "of the last 100 hires flagged STRONG on grit, 68% stayed past 3 months vs. 22% baseline." This is the Orbio counter-punch.</p>
+      </div>
+      <div class="proto-card">
+        <span class="tag tag-should">Should-have</span>
+        <div class="proto-title">Realistic-job-preview block</div>
+        <p>Embedded in the voice agent flow: 60-second clip on what a typical day looks like, ending with an explicit opt-in. Self-selection reduces cost before interview.</p>
+      </div>
+      <div class="proto-card">
+        <span class="tag tag-should">Should-have</span>
+        <div class="proto-title">Human-review flag</div>
+        <p>Any signal below threshold or unresolved (e.g. car status) raises a recruiter flag instead of auto-rejecting. Required for compliance.</p>
+      </div>
+      <div class="proto-card">
+        <span class="tag tag-could">Could-have</span>
+        <div class="proto-title">Per-country model toggle</div>
+        <p>Demo that the feedback loop is regional (Spain vs. UK vs. Italy). Addresses Tansy's autonomy concern — countries keep their own calibration.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- Open questions -->
+  <div class="section">
+    <h2>Open questions to close with Verisure</h2>
+    <p style="margin-top:8px">
+      These determine how much of the framework survives contact with the customer.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:4%">#</th>
+          <th style="width:46%">Question</th>
+          <th style="width:20%">Who to ask</th>
+          <th style="width:30%">Blocks</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">01</td><td>Do they have hire performance data joined to source applicant — and can we access it?</td><td>Tina / Fabienne</td><td>Feedback loop entirely</td></tr>
+        <tr><td class="num">02</td><td>Is "top-performer" defined consistently across countries (sales/month? retention? both?)</td><td>Michael Sinclair</td><td>Outcome tag design</td></tr>
+        <tr><td class="num">03</td><td>Will central allow per-country calibration, or is this a single model?</td><td>Tansy / James Wilson</td><td>Orbio counter-punch</td></tr>
+        <tr><td class="num">04</td><td>Are behavioural signals acceptable under the compliance review framework?</td><td>Nadir (AI officer)</td><td>Pillars 1–3</td></tr>
+        <tr><td class="num">05</td><td>Can we get 10–20 anonymised retained vs. attrited candidate profiles for pattern-mining ahead of Thursday?</td><td>Tina + Sofia</td><td>Prototype credibility</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer">
+    <strong>Sources:</strong> 21 Verisure bootcamp meetings (Feb 16 – Apr 21 2026)
+    including Verisure Sync (Apr 21), Workshop debriefs (Apr 17), Markus/Tina Verisure
+    Questions (Apr 8), NTT Agents Alignment (Mar 20). Public research: Verisure UK &amp;
+    IE careers, Koru / AA-ISP sales predictor benchmark, Duckworth grit retention
+    studies. Prepared by Phenom Product · April 2026.
+  </div>
+
+</div>
+</body>
+</html>
